@@ -1,0 +1,163 @@
+{
+  "manifestVersion": 2,
+  "id": "nine-kings-access",
+  "name": "9 Kings Access",
+  "description": "Screen-reader accessibility for 9 Kings, for blind and visually impaired players: speaks every menu, card, plot and battle, and lets you play the whole game with the keyboard, from the kingdom grid and your hand to battles, quests and multiplayer.",
+  "authors": [
+    "Rashad Naqeeb"
+  ],
+  "license": "MIT",
+  "game": "nine-kings",
+  "platforms": [
+    "windows",
+    "macos"
+  ],
+  "distributions": {
+    "steam": "supported"
+  },
+  "install": [
+    {
+      "step": "expect",
+      "checks": [
+        {
+          "not": {
+            "processRunning": "9Kings"
+          },
+          "message": "9 Kings is running. Quit the game, then install again."
+        }
+      ]
+    },
+    {
+      "step": "delete-files",
+      "paths": [
+        "${gameDir}/BepInEx/plugins/NineKingsAccess/**/*",
+        "${gameDir}/BepInEx/core/**/*",
+        "${gameDir}/dotnet/**/*",
+        "${gameDir}/NineKingsAccess.app/**/*"
+      ]
+    },
+    {
+      "step": "extract-archive",
+      "routes": [
+        {
+          "from": "**",
+          "to": "${gameDir}",
+          "when": {
+            "platform": "windows"
+          }
+        },
+        {
+          "from": "game/**",
+          "to": "${gameDir}",
+          "when": {
+            "platform": "macos"
+          }
+        }
+      ]
+    },
+    {
+      "step": "expect",
+      "checks": [
+        {
+          "fileExists": "${gameDir}/BepInEx/plugins/NineKingsAccess/NineKingsAccess.dll",
+          "message": "The download didn't contain the mod (no BepInEx/plugins/NineKingsAccess/NineKingsAccess.dll)."
+        },
+        {
+          "fileExists": "${gameDir}/BepInEx/plugins/NineKingsAccess/module/NineKingsAccess.Module.dll",
+          "message": "The download didn't contain the mod (no BepInEx/plugins/NineKingsAccess/module/NineKingsAccess.Module.dll)."
+        }
+      ]
+    },
+    {
+      "step": "notice",
+      "when": {
+        "platform": "macos",
+        "not": {
+          "steamLaunchOptions": "NineKingsAccess.app"
+        }
+      },
+      "message": "One step remains. In Steam, open 9 Kings' Properties, and under General paste the line now on the clipboard into Launch Options. Until then, start the game with the Launch button here.",
+      "clipboard": "\"${gameDir}/NineKingsAccess.app\" %command%"
+    },
+    {
+      "step": "notice",
+      "when": {
+        "platform": "windows"
+      },
+      "message": "The first launch with the mod prepares it for your copy of the game, which takes a few minutes before the game appears. Later launches are quick."
+    }
+  ],
+  "launch": [
+    {
+      "step": "expect",
+      "checks": [
+        {
+          "processRunning": [
+            "steam",
+            "steam_osx"
+          ],
+          "message": "Steam isn't running. Open Steam, then press Launch again."
+        }
+      ]
+    },
+    {
+      "step": "open-url",
+      "when": {
+        "platform": "windows"
+      },
+      "url": "steam://rungameid/${steam.appId}"
+    },
+    {
+      "step": "open-url",
+      "when": {
+        "platform": "macos",
+        "steamLaunchOptions": "NineKingsAccess.app"
+      },
+      "url": "steam://rungameid/${steam.appId}"
+    },
+    {
+      "step": "run",
+      "when": {
+        "platform": "macos",
+        "not": {
+          "steamLaunchOptions": "NineKingsAccess.app"
+        }
+      },
+      "program": "${gameDir}/run-modded.sh",
+      "args": [
+        "--open"
+      ],
+      "env": {
+        "SteamAppId": "${steam.appId}"
+      }
+    }
+  ],
+  "uninstall": [
+    {
+      "step": "delete-files",
+      "paths": [
+        "${gameDir}/BepInEx/cache/**/*",
+        "${gameDir}/BepInEx/interop/**/*",
+        "${gameDir}/BepInEx/unity-libs/**/*",
+        "${gameDir}/BepInEx/patchers",
+        "${gameDir}/BepInEx/LogOutput.log",
+        "${gameDir}/BepInEx/ErrorLog.log",
+        "${gameDir}/BepInEx/config/BepInEx.cfg",
+        "${gameDir}/BepInEx/config",
+        "${gameDir}/BepInEx/plugins",
+        "${gameDir}/BepInEx"
+      ]
+    },
+    {
+      "step": "notice",
+      "when": {
+        "platform": "macos",
+        "steamLaunchOptions": "NineKingsAccess.app"
+      },
+      "message": "Steam's launch options for 9 Kings still start the mod's launcher, which is now removed. To start the game from Steam again, open 9 Kings' Properties in Steam and clear Launch Options."
+    }
+  ],
+  "userData": [
+    "${userData}/NineKingsAccess"
+  ]
+}

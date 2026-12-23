@@ -21,3 +21,6 @@ videos/
 
 # Windows reference assemblies, copied from the game by tools/windows-refs.ps1 (do not redistribute)
 refs/
+
+# Release output, from package-release.sh
+release/

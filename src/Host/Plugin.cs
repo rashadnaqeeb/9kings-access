@@ -13,7 +13,7 @@ namespace NineKingsAccess
     {
         public const string Guid = "com.accessibility.ninekings";
         public const string Name = "NineKingsAccess";
-        public const string Version = "0.1.0";
+        public const string Version = "1.0.0";
 
         public static ModLogger Log;
 

@@ -1,0 +1,14 @@
+{
+  "manifestVersion": 1,
+  "kind": "game",
+  "id": "nine-kings",
+  "name": "9 Kings",
+  "detect": {
+    "steam": { "appId": 2784470, "dirName": "9 Kings" },
+    "markers": ["9Kings.exe", "9Kings.app"]
+  },
+  "userData": {
+    "windows": "${localLow}/SadSocket/9Kings",
+    "macos": "${home}/Library/Application Support/SadSocket/9Kings"
+  }
+}
