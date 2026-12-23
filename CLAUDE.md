@@ -62,6 +62,12 @@ From the repo root:
 - `Assembly-CSharp` is referenced publicized. The module has `AllowUnsafeBlocks` so Mono skips access checks at run time; do not remove it.
 - Dev code is inside `#if DEBUG`. Release builds have no dev server and no mute.
 
+## Releases
+
+- `README.md` is the players' reference. A change to what players hear or press goes in it, and gets a line in `changes.md` under its top section.
+- `./package-release.sh` builds both release zips and the Loadstone manifest in `release/` (gitignored). `RELEASE-INSTRUCTIONS.md` has the whole release, and `loadstone-packages/` the Loadstone package files.
+- Never tag, push or publish a release unless the owner asks.
+
 ## Test rig
 
 `~/9kings-rig.noindex` is a private copy of the game with BepInEx: `game/9Kings.app`, `game/BepInEx`, `game/run_bepinex.sh`, `game/steam_appid.txt`. Steam must be running.
