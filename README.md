@@ -14,7 +14,7 @@ Tab moves between parts of a screen, arrows move within one, Enter activates, Es
 
 - F2 and Shift+F2: describe the picture of what you're on, and the one behind the screen
 - G: go to the grid
-- H, P, T and S: your hand, the Pit, the timeline, and your gold and decrees. All also reachable with tab.
+- H, P, T and S: your hand, the Pit, the timeline, and your gold and decrees. All also reachable with Tab.
 - Backquote: pause. 1 to 3: speed. 4: auto attack.
 - Left and Right Bracket: aim the base attack. Backslash: fire.
 - Ctrl+M: settings
