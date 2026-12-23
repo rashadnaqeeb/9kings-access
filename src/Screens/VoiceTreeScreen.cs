@@ -40,6 +40,7 @@ namespace NineKingsAccess.Screens
         public override string Key => "overlay.voicetree";
         public override string ScreenName => Loc.S("speech.voice", "Voice");
         public override bool IsActive() => false; // never poll-pushed — only ever a child screen
+        public override bool Exclusive => true;
 
         public override bool OnBack() { Close(); return true; }
 

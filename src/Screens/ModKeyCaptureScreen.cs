@@ -30,6 +30,7 @@ namespace NineKingsAccess.Screens
         public override string Key => "overlay.modkeycapture";
         public override bool CapturesRawInput => true;
         public override bool IsActive() => false; // only ever a child screen
+        public override bool Exclusive => true;
 
         public override void OnFocus()
             => Tts.Speak(Message.Localized("settings", "rebind.prompt",

@@ -132,6 +132,8 @@ namespace NineKingsAccess
                 ("general", "General", new[] { InputCategory.Global }),
                 ("ui", "Menus", new[] { InputCategory.UI }),
                 ("battle", "Battle", new[] { InputCategory.Battle }),
+                ("kingdom", "Kingdom", new[] { InputCategory.Kingdom }),
+                ("perks", "Perks", new[] { InputCategory.Perks }),
             };
             foreach (var (key, label, cats) in displayCats)
             {
@@ -219,9 +221,6 @@ namespace NineKingsAccess
             // F1 reads the game's tutorial box again (the one showing, else the last one).
             InputManager.Register("ui.tutorial", "Read tutorial again", InputCategory.UI,
                 () => GameScreens.TutorialPopups.Reread()).AddBinding(KeyCode.F1);
-            // Backslash: keyboard drag-and-drop where a control declares OnDrag.
-            InputManager.Register("ui.drag", "Pick up or place", InputCategory.UI)
-                .AddBinding(KeyCode.Backslash);
             InputManager.Register("ui.delete", "Remove", InputCategory.UI).AddBinding(KeyCode.Delete);
             // Any screen's grid (the kingdom, the merchant's wares, the perks board); again for the next.
             InputManager.Register("ui.go_grid", "Go to grid", InputCategory.UI, () =>

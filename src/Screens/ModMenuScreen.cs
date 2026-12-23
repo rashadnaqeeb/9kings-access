@@ -15,13 +15,16 @@ namespace NineKingsAccess.Screens
     public sealed class ModMenuScreen : Screen
     {
         private static bool s_open;
-        public static void Toggle() { s_open = !s_open; }
-        public static void CloseMenu() { s_open = false; }
+        /// <summary>Ctrl+M. Closing the menu closes the settings over it too.</summary>
+        public static void Toggle() { if (s_open) CloseMenu(); else s_open = true; }
+        public static void CloseMenu() { s_open = false; ModSettingsScreen.CloseMenu(); }
 
         public override string Key => "overlay.modmenu";
         public override string ScreenName => Loc.T("screen.mod_menu");
         public override int Layer => Layers.ModMenu;
         public override bool IsActive() => s_open;
+        // The game screen beneath keeps no keys of its own (the kingdom's speed keys, its jumps).
+        public override bool Exclusive => true;
 
         private bool _priorFocus;
 

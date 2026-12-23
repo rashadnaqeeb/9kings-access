@@ -39,7 +39,9 @@ namespace NineKingsAccess.Screens
         // Focus mode is owned by the ModMenuScreen launcher (always open beneath us), so we don't touch it.
         public override void OnPush() { _active = 0; }
 
-        // Escape closes the whole menu.
+        public override bool Exclusive => true;
+
+        // Escape closes the settings, back to the mod menu beneath.
         public override bool OnBack() { CloseMenu(); return true; }
 
 

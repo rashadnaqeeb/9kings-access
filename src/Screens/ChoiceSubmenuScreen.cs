@@ -47,6 +47,7 @@ namespace NineKingsAccess.Screens
         public override string Key => "overlay.choicesubmenu";
         public override string ScreenName => _title;
         public override bool IsActive() => false; // never poll-pushed — only ever a child screen
+        public override bool Exclusive => true;
 
         // Back closes the submenu without changing the value.
         public override bool OnBack() { Close(); return true; }
