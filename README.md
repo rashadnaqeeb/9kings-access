@@ -4,11 +4,9 @@ A screen reader mod for 9 Kings, on Windows and the Mac.
 
 ## Installing
 
-Install it with [Rashad's Access Mods](https://github.com/rashadnaqeeb/loadstone-registry/releases/latest), my mod manager: `RashadsAccessMods.exe` on Windows, `RashadsAccessMods.dmg` on the Mac. Choose 9 Kings Access and press Install. On the Mac, paste the line it puts on the clipboard into the game's Launch Options in Steam.
+Install it with this installer: [Rashad's Access Mods](https://github.com/rashadnaqeeb/loadstone-registry/releases/latest).
 
-To install by hand, download the zip for your system from the [latest release](https://github.com/rashadnaqeeb/9kings-access/releases/latest). On Windows, extract it into the game folder. On the Mac, run its `install.sh` in Terminal and paste the line it gives you into Launch Options.
-
-On Windows, the first start takes a few minutes.
+To install by hand, download the zip for your system from the [latest release](https://github.com/rashadnaqeeb/9kings-access/releases/latest). On Windows, extract it into the game folder. On the Mac, run its `install.sh` in Terminal and paste the line it gives you into the game's Launch Options in Steam.
 
 ## Keys
 
