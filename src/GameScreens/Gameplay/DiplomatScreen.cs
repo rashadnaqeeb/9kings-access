@@ -1,3 +1,4 @@
+using Core;
 using GameplayInterface;
 using NineKingsAccess.UI;
 using NineKingsAccess.UI.Graph;
@@ -10,7 +11,8 @@ namespace NineKingsAccess.GameScreens.Gameplay
     /// the diplomat's words ("Milord, our diplomats can now make peace with an enemy King.") and then
     /// shows Continue; the words are read once whole. The second asks "Choose a king to make peace
     /// with" (or wage war against, or eliminate) over two king cards: Enter on one picks it, through the
-    /// card's own submit, Space opens it in the compendium as its face does. Then the reroll, read as
+    /// card's own submit, and in multiplayer, where a card is titled with the player's name, their king is
+    /// read after it. Space opens it in the compendium as its face does. Then the reroll, read as
     /// "Reroll kings" with its cost, the eye button that hides the view to show the
     /// kingdom (the kingdom screen then offers the way back), and the gold. Outside multiplayer the
     /// last stop is every king's face, read with "War" for the kings at war with you; Enter opens the
@@ -80,6 +82,7 @@ namespace NineKingsAccess.GameScreens.Gameplay
                 b.AddItem(GameUi.Id(card, P), GameUi.ItemNode(() => GameUi.Text(card.Title),
                     highlight: () => GameUi.Highlight(card.gameObject),
                     activate: () => GameUi.Submit(card.gameObject),
+                    state: () => PlayerKing(card),
                     details: () => OpenKing(view, second, card),
                     position: GraphNodes.Position(i + 1, cards.Count))
                     .WithLook(() => CardLook(card)));
@@ -141,12 +144,21 @@ namespace NineKingsAccess.GameScreens.Gameplay
                 }
         }
 
+        // In multiplayer a card's title is the player's name, and only its picture shows which king they play.
+        private static string PlayerKing(DiplomatV2Card card)
+            => Wave.Data != null && Wave.Data.IsMultiplayer ? card.King?.Scriptable?.name : null;
+
         // The kings on offer, as said after a reroll.
         private static string Offer(GameplayUI_DiplomatView.Screen02 second)
         {
             var names = new System.Collections.Generic.List<string>();
             foreach (var card in second.m_Cards)
-                if (card != null) names.Add(GameUi.Text(card.Title));
+            {
+                if (card == null) continue;
+                names.Add(GameUi.Text(card.Title));
+                var king = PlayerKing(card);
+                if (king != null) names.Add(king);
+            }
             return string.Join(", ", names);
         }
 
